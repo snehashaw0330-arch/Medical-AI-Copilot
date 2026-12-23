@@ -14,7 +14,7 @@ from pathlib import Path
 try:  # pragma: no cover - convenience only
     from dotenv import load_dotenv # pyright: ignore[reportMissingImports]
 
-    load_dotenv()
+    load_dotenv(Path(__file__).resolve().parent / ".env")
 except Exception:  # noqa: BLE001
     pass
 

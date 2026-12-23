@@ -60,3 +60,16 @@ backend/simulation/*.db
 backend/patient_context/*.db
 
 *.zip
+# Python and ML model caches
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.cache/
+.huggingface/
+torch_cache/
+
+# Local databases and uploaded files
+*.db
+*.sqlite
+*.sqlite3
+uploads/
