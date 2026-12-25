@@ -15,6 +15,6 @@ const DEFAULT_TIMEOUT = 30_000 // 30s
 export const OCR_TIMEOUT = 300_000 // 5 min — local handwriting OCR can be slow
 
 export const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000',
+  baseURL: import.meta.env.VITE_API_URL ?? '/api',
   timeout: DEFAULT_TIMEOUT,
 })

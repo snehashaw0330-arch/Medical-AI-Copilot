@@ -73,3 +73,10 @@ torch_cache/
 *.sqlite
 *.sqlite3
 uploads/
+# Docker and Kubernetes temporary files
+*.tar
+*.tar.gz
+Dockerfile.txt
+frontend/Dockerfile.txt
+.dockerignore.txt
+frontend/nginx-extra.txt
