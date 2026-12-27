@@ -1,102 +1,47 @@
---extra-index-url https://download.pytorch.org/whl/cpu
-
-torch==2.9.1+cpu
-torchvision==0.24.1+cpu
-
-
-
-# Core API
+# =====================================================
+# CORE API
+# =====================================================
 fastapi>=0.110
 uvicorn[standard]>=0.27
-python-multipart>=0.0.9        # required by FastAPI for file uploads
+python-multipart>=0.0.9
 pydantic>=2.6
+python-dotenv>=1.0
 
-# Data + matching
+# =====================================================
+# DATA + MACHINE LEARNING
+# =====================================================
 pandas>=2.0
+numpy>=1.26
 joblib>=1.3
 scikit-learn>=1.3
-rapidfuzz>=3.6                  # fuzzy medicine matching
-jellyfish>=1.0                 # phonetic (metaphone) matching  [optional but recommended]
-python-dotenv>=1.0             # optional: load .env
+rapidfuzz>=3.6
+jellyfish>=1.0
 
-# Drug Interaction Analysis — backend/drug_interactions/
-# No extra dependencies: reuses fastapi, pydantic, rapidfuzz (matching) and the
-# async SQLAlchemy + aiosqlite stack below. The dataset loader supports JSON/CSV
-# (stdlib) and SQLite (stdlib sqlite3); a live FDA/RxNorm/OpenFDA/DrugBank source
-# would add an HTTP client (e.g. httpx) when implemented.
+# =====================================================
+# GEMINI CLOUD OCR
+# =====================================================
+google-genai>=0.3
 
-# Persistence — OCR history (backend/history/)
-# SQLite (via aiosqlite) by default; for PostgreSQL set
-#   DATABASE_URL=postgresql+asyncpg://user:pass@host/db   and install asyncpg.
-sqlalchemy[asyncio]>=2.0       # async ORM (SQLite now, PostgreSQL later)
-aiosqlite>=0.19                # async SQLite driver
-# asyncpg>=0.29                # uncomment for PostgreSQL
-
-# Medical Report Generator — backend/report_generator/
-# Server-side PDF export (JSON + HTML exports are stdlib-only). reportlab is a
-# pure-Python renderer with no system dependencies. If it is not installed, the
-# module still generates JSON/HTML and returns an actionable message for PDF.
-reportlab>=4.0                 # server-side PDF report generation
-
-# Image preprocessing
+# =====================================================
+# IMAGE PROCESSING
+# =====================================================
 opencv-python-headless>=4.9
-numpy>=1.26
 Pillow>=10.0
+pytesseract>=0.3.10
 
-# --- Local OCR (default — no API key required) ---
-easyocr>=1.7                   # primary local engine (pulls in torch)
-pytesseract>=0.3.10            # fallback; also install the Tesseract binary:
-                               #   Windows: https://github.com/UB-Mannheim/tesseract/wiki
-                               #   macOS:   brew install tesseract
-                               #   Linux:   apt-get install tesseract-ocr
+# =====================================================
+# DATABASE + HISTORY
+# =====================================================
+sqlalchemy[asyncio]>=2.0
+aiosqlite>=0.19
 
-# --- Optional extra ensemble engines (more engines = better selection) ---
-# paddleocr>=2.7 + paddlepaddle>=2.6   # strong detector for photos
-# python-doctr[torch]>=0.8             # document OCR with word confidences
-# transformers>=4.40 + torch>=2.2      # TrOCR handwriting (GPU recommended)
+# =====================================================
+# MEDICAL REPORT GENERATOR
+# =====================================================
+reportlab>=4.0
 
-# --- Optional dataset tooling (backend/ocr/datasets.py) ---
-# datasets>=2.18               # IAM / HuggingFace downloads
-# kaggle>=1.6                  # Kaggle prescription datasets (needs API token)
-# roboflow>=1.1                # Roboflow datasets (needs ROBOFLOW_API_KEY)
-
-# --- Vision-model OCR (the accurate path) ---
-# Not optional in practice: the local EasyOCR/Tesseract ensemble cannot read
-# handwriting. Measured on the labelled set, a vision model takes medicine F1
-# from 0.250 to 0.880 and character error from 0.376 to 0.000, while running
-# faster. The SDK is a small pure-Python client and is safe to install with no
-# key present — OCR_PROVIDER=auto simply keeps using the local engine until
-# GEMINI_API_KEY is set. Leaving it uninstalled is worse than useless: the
-# provider then fails at call time and silently degrades to local OCR.
-google-genai>=0.3              # Gemini   (set GEMINI_API_KEY)
-
-# --- Alternative cloud OCR providers (install only if you use one) ---
-# openai>=1.30                 # GPT-4o   (set OPENAI_API_KEY)
-# google-cloud-vision>=3.7     # Vision   (set GOOGLE_APPLICATION_CREDENTIALS)
-
-# =====================================================================
-# RAG (Retrieval-Augmented Generation) — backend/rag/
-# Required for the Knowledge Base + RAG-powered AI Assistant.
-# =====================================================================
-sentence-transformers>=2.6     # all-MiniLM-L6-v2 embeddings (reuses torch)
-chromadb>=0.5                  # persistent vector database (preferred backend)
-pypdf>=4.2                     # PDF text extraction for indexing
-
-# --- Optional RAG vector backend alternative ---
-# faiss-cpu>=1.8               # FAISS store (register a VectorStore subclass)
-
-# =====================================================================
-# Medical Document Intelligence — backend/document_intelligence/
-# Reuses pypdf (above) for text PDFs, rapidfuzz (above) for lab-test-name
-# matching, and the existing OCR engines for images. No new hard dependency.
-# =====================================================================
-# pymupdf>=1.24                 # optional: rasterize scanned PDFs (no extractable
-                                 # text) to an image so they can be OCR'd; without
-                                 # it, scanned PDFs return an actionable warning
-                                 # asking the user to upload a page image instead.
-
-# --- Optional RAG generation LLMs (offline extractive works without any) ---
-# openai>=1.30                 # set OPENAI_API_KEY + RAG_LLM_PROVIDER=openai (or auto)
-# google-genai>=0.3            # set GEMINI_API_KEY + RAG_LLM_PROVIDER=gemini (or auto)
-#   Local models (e.g. Llama 3 via Ollama / an OpenAI-compatible endpoint) can be
-#   added by extending backend/rag/rag_service.py:generate().
+# =====================================================
+# RAG + KNOWLEDGE BASE
+# =====================================================
+chromadb>=0.5
+pypdf>=4.2
