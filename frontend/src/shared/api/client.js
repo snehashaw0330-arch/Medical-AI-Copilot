@@ -15,6 +15,7 @@ const DEFAULT_TIMEOUT = 30_000 // 30s
 export const OCR_TIMEOUT = 300_000 // 5 min — local handwriting OCR can be slow
 
 export const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL ?? '/api',
+  baseURL: 'https://medical-ai-copilot-vchh.onrender.com',
+
   timeout: DEFAULT_TIMEOUT,
 })
